@@ -79,7 +79,7 @@ def dur(path):
 
 os.makedirs(OUT, exist_ok=True)
 with sync_playwright() as p:
-    nav = p.chromium.launch()
+    nav = p.chromium.launch(channel='chrome')  # el Chrome instalado: no depende de descargas de Playwright
     pag = nav.new_page(viewport={'width': W, 'height': H}, device_scale_factor=1)
     for v in SOLO:
         work = os.path.join(HERE, 'work', v); os.makedirs(work, exist_ok=True)
