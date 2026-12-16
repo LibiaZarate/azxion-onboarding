@@ -315,6 +315,22 @@
                 <p class="form-hint">La señal tiene que ser observable: "respondió el segundo mensaje", "pidió cotización", "pagó anticipo". Si una etapa no tiene señal clara, escribe "no sé" — esas son justo las que vamos a definir juntos.</p>
                 <textarea class="form-input form-textarea" id="fB8c" name="etapas_senales" required placeholder="Etapa 1: ... → pasa a la siguiente cuando...&#10;Etapa 2: ... → pasa cuando..."></textarea>
               </div>
+              <div class="form-group wide">
+                <span class="form-label">¿QUÉ NOS VAS A MANDAR DE TUS MENSAJES DE HOY?</span>
+                <p class="form-hint">Con esto armamos el manual de tu asistente: cómo saludas, en qué orden mandas las cosas, cómo das precio y cómo das seguimiento. Marca todo lo que tengas.</p>
+                <div class="checks checks-col">
+                  <label><input type="checkbox" name="mensajes_tipo" value="conversaciones"> Conversaciones reales (capturas o chats exportados): unas que terminaron en venta y otras que se perdieron</label>
+                  <label><input type="checkbox" name="mensajes_tipo" value="secuencia"> Mi secuencia de mensajes: qué mando primero, qué después y cuándo</label>
+                  <label><input type="checkbox" name="mensajes_tipo" value="respuestas_rapidas"> Respuestas rápidas o textos que copio y pego</label>
+                  <label><input type="checkbox" name="mensajes_tipo" value="documento"> Un documento o guion de ventas</label>
+                  <label><input type="checkbox" name="mensajes_tipo" value="nada"> No tengo nada escrito; contestamos al momento</label>
+                </div>
+              </div>
+              <div class="form-group wide">
+                <label class="form-label" for="fB8d">PEGA AQUÍ EL LINK DE TU CARPETA O DOCUMENTO, O TUS MENSAJES TAL CUAL *</label>
+                <p class="form-hint">Lo más fácil: junta todo en una carpeta de Google Drive, compártela con <code class="copiable" data-copiar="libiagzarate@gmail.com">libiagzarate@gmail.com</code> (así le llega a Libia) y pega aquí el link. También puedes pegar tus mensajes en orden, sin corregirlos. Antes de compartir, tapa datos delicados de tus clientes: tarjetas, cuentas o direcciones. Si no tienes nada escrito, cuéntanos qué contestas normalmente cuando alguien te escribe por primera vez.</p>
+                <textarea class="form-input form-textarea form-textarea-xl" id="fB8d" name="mensajes_actuales" required placeholder="Carpeta: https://drive.google.com/...&#10;&#10;O pega tus mensajes:&#10;1) Cuando me escriben: ...&#10;2) Después mando: ...&#10;3) Si no contestan: ..."></textarea>
+              </div>
             </div>
           </div>
 
