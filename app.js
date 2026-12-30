@@ -295,7 +295,13 @@ function mandarUsuario() {
 }
 
 function guardarAcceso() {
-  if (!mandarUsuario()) return;
+  if (document.getElementById('usuarioMandado').hidden && !mandarUsuario()) return;
+  if (!document.querySelector('.acceso-check[data-acceso="transferencia"]').checked) {
+    const error = document.getElementById('cuentasError');
+    error.textContent = 'Primero acepta tu sistema desde el correo de GitHub y marca el paso 01.';
+    error.hidden = false; error.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
   const prefs = leerLocal('azxion_prefs', {});
   const dados = [...document.querySelectorAll('.acceso-check:checked')].map(el => el.dataset.acceso);
   track('acceso_confirmado', 2, { github_usuario: prefs.github_usuario, repo: prefs.repo, plataformas: dados });
@@ -340,7 +346,8 @@ function pedirConstruccion() {
   prefs.deseo = document.getElementById('fDeseo').value.trim();
   Object.assign(prefs, leerNivel());
   guardarLocal('azxion_prefs', prefs);
-  track('listo_para_construir', 3, prefs);
+  const { github_usuario, repo, ...eleccion } = prefs; // eso es de la llamada de cuentas
+  track('listo_para_construir', 3, eleccion);
   document.getElementById('construccionPedida').hidden = false;
   goToStep(4);
 }
