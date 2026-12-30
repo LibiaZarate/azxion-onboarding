@@ -33,12 +33,15 @@ async function sbInsert(tabla, fila) {
 
 // Registra en qué paso va cada cliente. Nunca bloquea la página si falla.
 function track(evento, paso, datos) {
-  sbInsert('onboarding_eventos', { sesion_id: SESION_ID, evento, paso: paso || currentStep, datos: datos || {} })
+  sbInsert('onboarding_eventos', { sesion_id: SESION_ID, evento, paso: (paso || currentStep) + (CUENTAS ? 10 : 0), datos: datos || {} })
     .catch(err => console.warn('track', evento, err));
 }
 
 let currentStep = 1;
-const totalSteps = 7;
+const totalSteps = 4;
+// cuentas.html usa este mismo archivo: es la llamada final, cuando el sistema ya está aprobado.
+// Sus pasos se registran como 11 a 14 para no confundirlos con los del formulario.
+const CUENTAS = document.body.dataset.pagina === 'cuentas';
 let formCompleted = localStorage.getItem('azxion_form_completed') === 'true';
 
 // ---- Videos ----
@@ -62,8 +65,8 @@ function loadVideos() {
 function goToStep(step) {
   if (step < 1 || step > totalSteps) return;
 
-  // El paso 3 solo se desbloquea completando el form
-  if (step === 3 && !formCompleted) {
+  // Lo que sigue al formulario solo se desbloquea al enviarlo
+  if (!CUENTAS && step >= 3 && !formCompleted) {
     const error = document.getElementById('formError');
     error.textContent = 'Tienes que completar y enviar el form para continuar.';
     error.hidden = false;
@@ -98,7 +101,7 @@ function showStep(step) {
   currentStep = step;
   track('paso_visto', step);
 
-  if (step === 3 && formCompleted) {
+  if (!CUENTAS && step === 4 && formCompleted) {
     document.getElementById('sentConfirm').hidden = false;
   }
 
@@ -258,7 +261,7 @@ async function handleFormSubmit(event) {
   setTimeout(() => showStep(3), 1600);
 }
 
-// ---- Pasos 4 a 7: herramientas, Zernio, sistema, acceso ----
+// ---- Tu sistema (index) y cuentas al final (cuentas.html) ----
 function leerLocal(clave, def) {
   try { return JSON.parse(localStorage.getItem(clave) || 'null') || def; } catch (e) { return def; }
 }
@@ -270,22 +273,42 @@ function guardarHerramientas() {
   const prefs = leerLocal('azxion_prefs', {});
   prefs.ia = document.getElementById('fIaElegida').value;
   guardarLocal('azxion_prefs', prefs);
-  track('herramientas_guardadas', 4, { ia: prefs.ia });
-  goToStep(5);
+  track('herramientas_guardadas', 1, { ia: prefs.ia });
+  goToStep(2);
+}
+
+// Manda el usuario al que se transfiere el sistema. Sin él no hay entrega.
+function mandarUsuario() {
+  const negocio = document.getElementById('fNegocioCuentas').value.trim();
+  const usuario = document.getElementById('fGithubUser').value.trim().replace(/^@/, '').replace(/^https?:\/\/github\.com\//i, '').replace(/\/$/, '');
+  const error = document.getElementById('cuentasError');
+  const mal = !negocio ? 'Escribe el nombre de tu negocio.'
+    : !/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(usuario) ? 'Escribe tu usuario de GitHub, no tu correo. Lo ves arriba a la derecha en github.com.' : '';
+  error.textContent = mal; error.hidden = !mal;
+  if (mal) return false;
+  const prefs = leerLocal('azxion_prefs', {});
+  prefs.github_usuario = usuario; prefs.repo = 'mi-sistema';
+  guardarLocal('azxion_prefs', prefs);
+  track('usuario_github', 2, { negocio, github_usuario: usuario, repo: prefs.repo });
+  document.getElementById('usuarioMandado').hidden = false;
+  return true;
 }
 
 function guardarAcceso() {
+  if (!mandarUsuario()) return;
   const prefs = leerLocal('azxion_prefs', {});
-  prefs.github_usuario = document.getElementById('fGithubUser').value.trim().replace(/^@/, '');
-  prefs.repo = document.getElementById('fRepo').value.trim() || 'mi-sistema';
-  guardarLocal('azxion_prefs', prefs);
   const dados = [...document.querySelectorAll('.acceso-check:checked')].map(el => el.dataset.acceso);
-  track('acceso_confirmado', 5, { github_usuario: prefs.github_usuario, repo: prefs.repo, plataformas: dados });
-  goToStep(6);
+  track('acceso_confirmado', 2, { github_usuario: prefs.github_usuario, repo: prefs.repo, plataformas: dados });
+  goToStep(3);
+}
+
+function terminarCuentas() {
+  track('cuentas_terminadas', 4);
+  document.getElementById('cuentasListas').hidden = false;
 }
 
 function elegirWhatsapp(opcion) {
-  track(opcion, 6);
+  track(opcion, 4);
   const p = document.getElementById('whatsappElegido');
   p.textContent = opcion === 'whatsapp_en_llamada'
     ? '✓ Anotado: conectamos tu WhatsApp juntos en la llamada.'
@@ -317,8 +340,9 @@ function pedirConstruccion() {
   prefs.deseo = document.getElementById('fDeseo').value.trim();
   Object.assign(prefs, leerNivel());
   guardarLocal('azxion_prefs', prefs);
-  track('listo_para_construir', 7, prefs);
+  track('listo_para_construir', 3, prefs);
   document.getElementById('construccionPedida').hidden = false;
+  goToStep(4);
 }
 
 async function copiarTexto(id) {
@@ -341,21 +365,23 @@ function cargarVideosMp4() {
 
 // ---- Init ----
 loadVideos();
-restoreDraft();
-const onboardingForm = document.getElementById('onboardingForm');
-onboardingForm.addEventListener('submit', handleFormSubmit);
-onboardingForm.addEventListener('input', (e) => {
-  saveDraft();
-  if (e.target.classList && e.target.classList.contains('form-input')) clearFieldError(e.target);
-});
+if (!CUENTAS) {
+  restoreDraft();
+  const onboardingForm = document.getElementById('onboardingForm');
+  onboardingForm.addEventListener('submit', handleFormSubmit);
+  onboardingForm.addEventListener('input', (e) => {
+    saveDraft();
+    if (e.target.classList && e.target.classList.contains('form-input')) clearFieldError(e.target);
+  });
+}
 document.querySelectorAll('[data-track]').forEach(el => el.addEventListener('click', () => track(el.dataset.track)));
-document.querySelectorAll('.tool-check').forEach(el => el.addEventListener('change', () => { if (el.checked) track('cuenta_creada', 4, { herramienta: el.dataset.tool }); }));
-document.querySelectorAll('.acceso-check').forEach(el => el.addEventListener('change', () => { if (el.checked) track('acceso_dado', 5, { plataforma: el.dataset.acceso }); }));
+document.querySelectorAll('.tool-check').forEach(el => el.addEventListener('change', () => { if (el.checked) track('cuenta_creada', 1, { herramienta: el.dataset.tool }); }));
+document.querySelectorAll('.acceso-check').forEach(el => el.addEventListener('change', () => { if (el.checked) track('acceso_dado', 2, { plataforma: el.dataset.acceso }); }));
 document.querySelectorAll('.copiable').forEach(el => el.addEventListener('click', async (e) => {
   e.preventDefault();
   try { await navigator.clipboard.writeText(el.dataset.copiar); el.classList.add('copiado'); setTimeout(() => el.classList.remove('copiado'), 1200); } catch (err) {}
 }));
 cargarVideosMp4();
-document.querySelectorAll('input[name="nivel"]').forEach(el => el.addEventListener('change', () => { mostrarNivel(); track('nivel_elegido', 7, { nivel: Number(el.value) }); }));
-mostrarNivel();
-showStep(formCompleted ? 3 : 1);
+document.querySelectorAll('input[name="nivel"]').forEach(el => el.addEventListener('change', () => { mostrarNivel(); track('nivel_elegido', 3, { nivel: Number(el.value) }); }));
+if (!CUENTAS) mostrarNivel();
+showStep(!CUENTAS && formCompleted ? 3 : 1);

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tus cuentas | AZXION</title>
+  <meta name="description" content="Panel de onboarding para clientes de AZXION - Sistemas Cuánticos de I.A.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261126">
+  <meta name="robots" content="noindex">
+</head>
+<body data-pagina="cuentas">
+
+  <!-- Grid Overlay -->
+  <div class="scanlines"></div>
+
+  <!-- Top System Bar -->
+  <header class="system-bar">
+    <div class="system-bar__left">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">::</span>
+      <span class="logo-bracket">]</span>
+      <span class="logo-name">AZXION</span>
+      <span class="logo-tagline">/SYS.ONBOARDING/</span>
+    </div>
+    <div class="system-bar__right">
+      <span class="status-indicator"></span>
+      <span class="status-text hide-movil">SISTEMA ACTIVO</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="onboarding-container">
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 25%"></div>
+      </div>
+      <div class="progress-steps">
+        <div class="progress-step active" data-step="1">
+          <div class="step-node"><span class="step-number">01</span></div>
+          <span class="step-label">CUENTAS</span>
+        </div>
+        <div class="progress-step" data-step="2">
+          <div class="step-node"><span class="step-number">02</span></div>
+          <span class="step-label">RECIBE TU SISTEMA</span>
+        </div>
+        <div class="progress-step" data-step="3">
+          <div class="step-node"><span class="step-number">03</span></div>
+          <span class="step-label">PUBLICA</span>
+        </div>
+        <div class="progress-step" data-step="4">
+          <div class="step-node"><span class="step-number">04</span></div>
+          <span class="step-label">MENSAJES</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="step-panel active" id="step1">
+      <div class="step-header">
+        <div class="step-phase">[PASO 1 DE 4]</div>
+        <h1 class="step-title">TUS CUENTAS</h1>
+        <div class="step-subtitle">// Tu sistema ya está listo y aprobado. Ahora pasa a tu nombre.</div>
+      </div>
+      <div class="step-content">
+        <div class="info-card">
+          <div class="info-card__header"><span class="info-title">POR QUÉ A TU NOMBRE</span></div>
+          <div class="info-card__body">
+            <p>Tu código, tu base de datos, tu app y tus canales son tuyos. Si algún día dejas de trabajar con AZXION, no pierdes nada. Cada cuenta toma unos 2 minutos. <strong>Nunca te vamos a pedir contraseñas.</strong> Todo esto lo hacemos juntos, en llamada.</p>
+          </div>
+        </div>
+
+        <div class="video-frame"><div class="video-wrapper" data-video-mp4="videos/01-cuentas.mp4"></div></div>
+
+        <div class="pasos-list herramientas">
+          <label class="paso-item tool-item">
+            <input type="checkbox" class="tool-check" data-tool="github">
+            <div class="paso-number">01</div><div class="paso-line"></div>
+            <div class="paso-text"><strong>GitHub</strong> (donde vive el código de tu app): <a href="https://github.com/signup" target="_blank" rel="noopener">crear cuenta</a>.</div>
+          </label>
+          <label class="paso-item tool-item">
+            <input type="checkbox" class="tool-check" data-tool="supabase">
+            <div class="paso-number">02</div><div class="paso-line"></div>
+            <div class="paso-text"><strong>Supabase</strong> (tu base de datos): <a href="https://supabase.com/dashboard/sign-up" target="_blank" rel="noopener">crear cuenta</a> con el botón <em>Continue with GitHub</em>.</div>
+          </label>
+          <label class="paso-item tool-item">
+            <input type="checkbox" class="tool-check" data-tool="vercel">
+            <div class="paso-number">03</div><div class="paso-line"></div>
+            <div class="paso-text"><strong>Vercel</strong> (donde se publica tu app): <a href="https://vercel.com/signup" target="_blank" rel="noopener">crear cuenta</a> con <em>Continue with GitHub</em>.</div>
+          </label>
+          <label class="paso-item tool-item">
+            <input type="checkbox" class="tool-check" data-tool="zernio">
+            <div class="paso-number">04</div><div class="paso-line"></div>
+            <div class="paso-text"><strong>Zernio</strong> (tu WhatsApp, Instagram y Facebook en un solo lugar): <a href="https://zernio.com" target="_blank" rel="noopener">crear cuenta</a>.</div>
+          </label>
+          <label class="paso-item tool-item">
+            <input type="checkbox" class="tool-check" data-tool="ia">
+            <div class="paso-number">05</div><div class="paso-line"></div>
+            <div class="paso-text"><strong>Tu IA:</strong> instala <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude (app de escritorio, pestaña Code)</a> o <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a>. Funciona con tu suscripción; no conectas ninguna llave.</div>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="fIaElegida">¿Qué ayudante de inteligencia artificial vas a usar?</label>
+            <select class="form-input form-select" id="fIaElegida">
+              <option value="">Elige una</option>
+              <option value="claude-code">Claude (Claude Code)</option>
+              <option value="codex">Codex (ChatGPT)</option>
+              <option value="no-se">No sé todavía — lo vemos en la llamada</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="step-actions">
+        <div></div>
+        <button class="btn-primary" onclick="guardarHerramientas()"><span class="btn-bracket">[</span> SIGUIENTE: RECIBE TU SISTEMA <span class="btn-bracket">]</span> <span class="btn-arrow">→</span></button>
+      </div>
+    </section>
+
+    <section class="step-panel" id="step2">
+      <div class="step-header">
+        <div class="step-phase">[PASO 2 DE 4]</div>
+        <h1 class="step-title">RECIBE TU SISTEMA</h1>
+        <div class="step-subtitle">// Te pasamos el código y creas tu base de datos. Sin contraseñas</div>
+      </div>
+      <div class="step-content">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="fNegocioCuentas">El nombre de tu negocio</label>
+            <input class="form-input" type="text" id="fNegocioCuentas" autocomplete="organization">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fGithubUser">Tu usuario de GitHub (no tu correo)</label>
+            <input class="form-input" type="text" id="fGithubUser" placeholder="ej. mi-negocio" autocomplete="off">
+          </div>
+        </div>
+        <p class="form-sent form-error" id="cuentasError" hidden></p>
+        <button class="btn-secondary" type="button" style="margin:16px 0" onclick="mandarUsuario()">MANDAR MI USUARIO</button>
+        <p class="form-sent" id="usuarioMandado" hidden>✓ Listo. Con ese usuario te transferimos tu sistema.</p>
+
+        <div class="pasos-list">
+          <label class="paso-item tool-item">
+            <input type="checkbox" class="acceso-check" data-acceso="transferencia">
+            <div class="paso-number">01</div><div class="paso-line"></div>
+            <div class="paso-text"><strong>Acepta tu sistema:</strong> te llega un correo de GitHub para recibir <code>mi-sistema</code>. Ábrelo y acepta. <span class="deadline-tag">CADUCA EN UN DÍA</span> Desde ese momento el código es tuyo; nosotros quedamos como invitados para darle mantenimiento, y nos quitas cuando quieras.</div>
+          </label>
+          <label class="paso-item tool-item">
+            <input type="checkbox" class="acceso-check" data-acceso="supabase_proyecto">
+            <div class="paso-number">02</div><div class="paso-line"></div>
+            <div class="paso-text"><strong>Crea tu base de datos:</strong> en <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a>, <em>New project</em> → nombre <code>mi-sistema</code> → crea una contraseña y guárdala tú, no me la mandes → en <em>Region</em> elige <strong>Americas</strong> → <em>Create new project</em>. Si antes te pide una organización, ponle el nombre de tu negocio y elige el plan <strong>Free</strong>.</div>
+          </label>
+          <label class="paso-item tool-item">
+            <input type="checkbox" class="acceso-check" data-acceso="supabase">
+            <div class="paso-number">03</div><div class="paso-line"></div>
+            <div class="paso-text"><strong>Invítame a tu Supabase</strong>, cuando ya exista tu proyecto: tu organización → <em>Team</em> → <em>Invite member</em> → correo <code class="copiable" data-copiar="libiagzarate@gmail.com">libiagzarate@gmail.com</code> → rol <strong>Developer</strong>.</div>
+          </label>
+        </div>
+        <p class="form-hint">Toca un texto con borde para copiarlo.</p>
+      </div>
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep(1)"><span class="btn-arrow">←</span> ANTERIOR</button>
+        <button class="btn-primary" onclick="guardarAcceso()"><span class="btn-bracket">[</span> SIGUIENTE: PUBLICAR TU APP <span class="btn-bracket">]</span> <span class="btn-arrow">→</span></button>
+      </div>
+    </section>
+
+    <section class="step-panel" id="step3">
+      <div class="step-header">
+        <div class="step-phase">[PASO 3 DE 4]</div>
+        <h1 class="step-title">PUBLICA TU APP</h1>
+        <div class="step-subtitle">// Cuando ya aceptaste tu sistema y tu base de datos está lista</div>
+      </div>
+      <div class="step-content">
+        <div class="info-card">
+          <div class="info-card__header"><span class="info-title">TRES PASOS</span></div>
+          <div class="info-card__body">
+            <div class="video-frame"><div class="video-wrapper" data-video-mp4="videos/05-publicar.mp4"></div></div>
+            <ul class="info-list">
+              <li><span class="list-prefix">01</span> En <a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a> elige tu repositorio <code>mi-sistema</code> → <em>Import</em>. Antes de darle <em>Deploy</em>, en <em>Environment Variables</em> escribe de nombre <code class="copiable" data-copiar="PANEL_TOKEN">PANEL_TOKEN</code> y de valor la contraseña que quieras para entrar a tu app. Luego <em>Deploy</em>.</li>
+              <li><span class="list-prefix">02</span> En tu proyecto de Vercel → <em>Integrations</em> → <strong>Supabase</strong> → conecta tu base. Así tu app y tus datos quedan unidos sin copiar llaves.</li>
+              <li><span class="list-prefix">03</span> Abre tu repositorio en tu Claude Code o Codex y copia esto en el chat:</li>
+            </ul>
+            <div class="correo-acceso">
+              <code id="promptIa">Lee CLAUDE.md y explícame mi sistema: qué toca hoy, quién se está enfriando y cómo va mi meta.</code>
+              <button class="btn-secondary" type="button" onclick="copiarTexto('promptIa')">COPIAR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep(2)"><span class="btn-arrow">←</span> ANTERIOR</button>
+        <button class="btn-primary" onclick="goToStep(4)"><span class="btn-bracket">[</span> SIGUIENTE: TUS MENSAJES <span class="btn-bracket">]</span> <span class="btn-arrow">→</span></button>
+      </div>
+    </section>
+
+    <section class="step-panel" id="step4">
+      <div class="step-header">
+        <div class="step-phase">[PASO 4 DE 4]</div>
+        <h1 class="step-title">CONECTA TUS MENSAJES</h1>
+        <div class="step-subtitle">// Tu ayudante aprende a leer y ordenar tus mensajes</div>
+      </div>
+      <div class="step-content">
+        <div class="video-frame"><div class="video-wrapper" data-video-mp4="videos/03-zernio.mp4"></div></div>
+        <div class="pasos-list">
+          <div class="paso-item">
+            <div class="paso-number">01</div><div class="paso-line"></div>
+            <div class="paso-text">Abre un chat nuevo en tu Claude Code o tu Codex.</div>
+          </div>
+          <div class="paso-item">
+            <div class="paso-number">02</div><div class="paso-line"></div>
+            <div class="paso-text">Entra a <a href="https://zernio.com/agents" target="_blank" rel="noopener" data-track="zernio_agents_click"><strong>zernio.com/agents</strong></a> y sigue <strong>Set up Zernio</strong>: te da lo que tienes que pegar en tu chat.</div>
+          </div>
+          <div class="paso-item">
+            <div class="paso-number">03</div><div class="paso-line"></div>
+            <div class="paso-text">Para probar, pregúntale a tu IA: <em>"¿qué cuentas tengo conectadas en Zernio?"</em></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card__header"><span class="info-title">WHATSAPP // CÓDIGO QR</span></div>
+          <div class="info-card__body">
+            <div class="video-frame"><div class="video-wrapper" data-video-mp4="videos/04-whatsapp.mp4"></div></div>
+            <p>Tu WhatsApp Business se conecta escaneando un código QR con tu teléfono, y <strong>sigue funcionando en tu app de siempre</strong>. ¿Prefieres compañía? Lo conectamos juntos en la llamada.</p>
+            <div class="choice-row">
+              <button class="btn-secondary" type="button" onclick="elegirWhatsapp('whatsapp_solo')">YA LO CONECTÉ YO</button>
+              <button class="btn-secondary" type="button" onclick="elegirWhatsapp('whatsapp_en_llamada')">LO CONECTAMOS EN LLAMADA (SALTAR)</button>
+            </div>
+            <p class="form-sent" id="whatsappElegido" hidden></p>
+          </div>
+        </div>
+        <p class="form-sent" id="cuentasListas" hidden>✓ Listo. Antes de atender clientes lo probamos con un número nuestro, y empezamos con pocos.</p>
+      </div>
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep(3)"><span class="btn-arrow">←</span> ANTERIOR</button>
+        <button class="btn-primary" onclick="terminarCuentas()"><span class="btn-bracket">[</span> TERMINÉ <span class="btn-bracket">]</span> <span class="btn-arrow">→</span></button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="system-footer">
+    <div class="footer-content">
+      <span class="footer-logo">[::] AZXION</span>
+      <span class="footer-tagline">Infraestructura de Conversión & IA</span>
+    </div>
+    <div class="footer-encrypted">© 2026 AZXION SYS CORE. ALL.RIGHTS.RESERVED.</div>
+  </footer>
+
+  <script src="app.js?v=20261229"></script>
+</body>
+</html>
