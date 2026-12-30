@@ -36,7 +36,7 @@
     <!-- Progress Bar -->
     <div class="progress-container">
       <div class="progress-track">
-        <div class="progress-fill" id="progressFill" style="width: 33%"></div>
+        <div class="progress-fill" id="progressFill" style="width: 25%"></div>
       </div>
       <div class="progress-steps">
         <div class="progress-step active" data-step="1">
@@ -49,31 +49,18 @@
         </div>
         <div class="progress-step" data-step="3">
           <div class="step-node"><span class="step-number">03</span></div>
-          <span class="step-label">LLAMADA</span>
+          <span class="step-label">TU SISTEMA</span>
         </div>
         <div class="progress-step" data-step="4">
           <div class="step-node"><span class="step-number">04</span></div>
-          <span class="step-label">CUENTAS</span>
-        </div>
-        <div class="progress-step" data-step="5">
-          <div class="step-node"><span class="step-number">05</span></div>
-          <span class="step-label">ACCESO</span>
-        </div>
-        <div class="progress-step" data-step="6">
-          <div class="step-node"><span class="step-number">06</span></div>
-          <span class="step-label">ZERNIO</span>
-        </div>
-        <div class="progress-step" data-step="7">
-          <div class="step-node"><span class="step-number">07</span></div>
-          <span class="step-label">TU SISTEMA</span>
+          <span class="step-label">LLAMADA</span>
         </div>
       </div>
     </div>
 
-    <!-- STEP 1: Video de Bienvenida -->
     <section class="step-panel active" id="step1">
       <div class="step-header">
-        <div class="step-phase">[PASO 1 DE 7]</div>
+        <div class="step-phase">[PASO 1 DE 4]</div>
         <h1 class="step-title">BIENVENIDA</h1>
         <div class="step-subtitle">// Te damos la bienvenida. Mira este video antes de seguir</div>
       </div>
@@ -124,10 +111,9 @@
       </div>
     </section>
 
-    <!-- STEP 2: Form de Onboarding -->
     <section class="step-panel" id="step2">
       <div class="step-header">
-        <div class="step-phase">[PASO 2 DE 7]</div>
+        <div class="step-phase">[PASO 2 DE 4]</div>
         <h1 class="step-title">TUS RESPUESTAS</h1>
         <div class="step-subtitle">// Con tus respuestas diseñamos tu sistema. Las que tienen * son obligatorias. Se guardan solas en este navegador: puedes dejarlo y volver.</div>
       </div>
@@ -481,234 +467,11 @@
       </div>
     </section>
 
-    <!-- STEP 3: Video de Próximos Pasos -->
     <section class="step-panel" id="step3">
       <div class="step-header">
-        <div class="step-phase">[PASO 3 DE 7]</div>
-        <h1 class="step-title">AGENDA TU LLAMADA</h1>
-        <div class="step-subtitle">// Recibimos tus respuestas. Esto es lo que sigue</div>
-      </div>
-      <div class="step-content">
-
-        <div class="form-sent" id="sentConfirm" hidden>
-          <span class="sent-check">✓</span> FORM ENVIADO CORRECTAMENTE — ya tenemos tus respuestas
-        </div>
-
-        <div class="video-frame">
-          <div class="video-wrapper" data-video="proximos-pasos"></div>
-        </div>
-
-        <div class="pasos-list">
-          <div class="paso-item">
-            <div class="paso-number">01</div>
-            <div class="paso-line"></div>
-            <div class="paso-text">Te va a llegar un <strong>email con tus accesos</strong>: el <strong>portal</strong> y tu <strong>Drive específico</strong> donde vamos a estar trabajando. Ese Drive es tuyo, y también lo vas a poder ver dentro del portal.</div>
-          </div>
-          <div class="paso-item">
-            <div class="paso-number">02</div>
-            <div class="paso-line"></div>
-            <div class="paso-text"><strong>Agenda tu llamada de onboarding</strong> para hablar a detalle de lo que será el proceso. <span class="deadline-tag">IMPORTANTE: agéndala en máximo 48 horas</span></div>
-          </div>
-          <div class="paso-item">
-            <div class="paso-number">03</div>
-            <div class="paso-line"></div>
-            <div class="paso-text">Después de la llamada vas a tener el plan claro y empezamos a <strong>construir tu sistema</strong>.</div>
-          </div>
-        </div>
-
-        <div class="info-card llamada-info">
-          <div class="info-card__header">
-            <span class="info-title">¿QUÉ ES LA LLAMADA DE ONBOARDING?</span>
-          </div>
-          <div class="info-card__body">
-            <p>Es la primera llamada del proceso. Ahí vamos a revisar tus respuestas del form, alinear tu objetivo a 90 días y explicarte cómo va a funcionar todo el proceso de trabajo: llamadas, reportes, accesos y comunicación. Sales de esa llamada con el camino completamente claro.</p>
-          </div>
-        </div>
-
-        <div class="form-cta">
-          <p class="form-cta-text">Agenda tu llamada de onboarding ahora (máximo 48 horas):</p>
-          <a href="https://cal.com/libia-zarate-cs7cpd/onboarding" data-track="agendar_click" target="_blank" rel="noopener noreferrer" class="btn-primary btn-large">
-            <span class="btn-bracket">[</span>
-            AGENDAR LLAMADA ONBOARDING
-            <span class="btn-bracket">]</span>
-            <span class="btn-arrow">→</span>
-          </a>
-        </div>
-
-      </div>
-      <div class="step-actions">
-        <button class="btn-secondary" onclick="goToStep(2)">
-          <span class="btn-arrow">←</span>
-          ANTERIOR
-        </button>
-        <button class="btn-primary" onclick="goToStep(4)">
-          <span class="btn-bracket">[</span> SIGUIENTE: TUS HERRAMIENTAS <span class="btn-bracket">]</span> <span class="btn-arrow">→</span>
-        </button>
-      </div>
-    </section>
-    <!-- STEP 4: Herramientas -->
-    <section class="step-panel" id="step4">
-      <div class="step-header">
-        <div class="step-phase">[PASO 4 DE 7]</div>
-        <h1 class="step-title">TUS CUENTAS</h1>
-        <div class="step-subtitle">// Todo tu sistema vive en tus cuentas. Tú las creas; nosotros construimos encima.</div>
-      </div>
-      <div class="step-content">
-        <div class="info-card">
-          <div class="info-card__header"><span class="info-title">POR QUÉ A TU NOMBRE</span></div>
-          <div class="info-card__body">
-            <p>Tu código, tu base de datos, tu app y tus canales son tuyos. Si algún día dejas de trabajar con AZXION, no pierdes nada. Cada cuenta toma unos 2 minutos. <strong>Nunca te vamos a pedir contraseñas.</strong> Si te atoras, lo hacemos juntos en la llamada.</p>
-          </div>
-        </div>
-
-        <div class="video-frame"><div class="video-wrapper" data-video-mp4="videos/01-cuentas.mp4"></div></div>
-
-        <div class="pasos-list herramientas">
-          <label class="paso-item tool-item">
-            <input type="checkbox" class="tool-check" data-tool="github">
-            <div class="paso-number">01</div><div class="paso-line"></div>
-            <div class="paso-text"><strong>GitHub</strong> (donde vive el código de tu app): <a href="https://github.com/signup" target="_blank" rel="noopener">crear cuenta</a>.</div>
-          </label>
-          <label class="paso-item tool-item">
-            <input type="checkbox" class="tool-check" data-tool="supabase">
-            <div class="paso-number">02</div><div class="paso-line"></div>
-            <div class="paso-text"><strong>Supabase</strong> (tu base de datos): <a href="https://supabase.com/dashboard/sign-up" target="_blank" rel="noopener">crear cuenta</a> con el botón <em>Continue with GitHub</em>.</div>
-          </label>
-          <label class="paso-item tool-item">
-            <input type="checkbox" class="tool-check" data-tool="vercel">
-            <div class="paso-number">03</div><div class="paso-line"></div>
-            <div class="paso-text"><strong>Vercel</strong> (donde se publica tu app): <a href="https://vercel.com/signup" target="_blank" rel="noopener">crear cuenta</a> con <em>Continue with GitHub</em>.</div>
-          </label>
-          <label class="paso-item tool-item">
-            <input type="checkbox" class="tool-check" data-tool="zernio">
-            <div class="paso-number">04</div><div class="paso-line"></div>
-            <div class="paso-text"><strong>Zernio</strong> (tu WhatsApp, Instagram y Facebook en un solo lugar): <a href="https://zernio.com" target="_blank" rel="noopener">crear cuenta</a>.</div>
-          </label>
-          <label class="paso-item tool-item">
-            <input type="checkbox" class="tool-check" data-tool="ia">
-            <div class="paso-number">05</div><div class="paso-line"></div>
-            <div class="paso-text"><strong>Tu IA:</strong> instala <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude (app de escritorio, pestaña Code)</a> o <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a>. Funciona con tu suscripción; no conectas ninguna llave.</div>
-          </label>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label class="form-label" for="fIaElegida">¿Qué ayudante de inteligencia artificial vas a usar?</label>
-            <select class="form-input form-select" id="fIaElegida">
-              <option value="">Elige una</option>
-              <option value="claude-code">Claude (Claude Code)</option>
-              <option value="codex">Codex (ChatGPT)</option>
-              <option value="no-se">No sé todavía — lo vemos en la llamada</option>
-            </select>
-          </div>
-        </div>
-      </div>
-      <div class="step-actions">
-        <button class="btn-secondary" onclick="goToStep(3)"><span class="btn-arrow">←</span> ANTERIOR</button>
-        <button class="btn-primary" onclick="guardarHerramientas()"><span class="btn-bracket">[</span> SIGUIENTE: DAR ACCESO <span class="btn-bracket">]</span> <span class="btn-arrow">→</span></button>
-      </div>
-    </section>
-
-    <!-- STEP 5: Acceso -->
-    <section class="step-panel" id="step5">
-      <div class="step-header">
-        <div class="step-phase">[PASO 5 DE 7]</div>
-        <h1 class="step-title">DAME ACCESO</h1>
-        <div class="step-subtitle">// Para construir tu sistema dentro de tus cuentas — sin contraseñas, y lo quitas cuando quieras</div>
-      </div>
-      <div class="step-content">
-        <div class="video-frame"><div class="video-wrapper" data-video-mp4="videos/02-acceso.mp4"></div></div>
-
-        <div class="pasos-list">
-          <label class="paso-item tool-item">
-            <input type="checkbox" class="acceso-check" data-acceso="repo">
-            <div class="paso-number">01</div><div class="paso-line"></div>
-            <div class="paso-text"><strong>Crea tu caja de código (repositorio):</strong> en GitHub, botón <em>New</em> (o <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>) → nombre <code>mi-sistema</code> → <strong>Private</strong> → <em>Create repository</em>. Déjalo vacío.</div>
-          </label>
-          <label class="paso-item tool-item">
-            <input type="checkbox" class="acceso-check" data-acceso="github">
-            <div class="paso-number">02</div><div class="paso-line"></div>
-            <div class="paso-text"><strong>Agrégame al repositorio:</strong> <em>Settings</em> → <em>Collaborators</em> → <em>Add people</em> → escribe <code class="copiable" data-copiar="LibiaZarate">LibiaZarate</code> → <em>Add</em>.</div>
-          </label>
-          <label class="paso-item tool-item">
-            <input type="checkbox" class="acceso-check" data-acceso="supabase_proyecto">
-            <div class="paso-number">03</div><div class="paso-line"></div>
-            <div class="paso-text"><strong>Crea tu base de datos:</strong> en <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a>, <em>New project</em> → nombre <code>mi-sistema</code> → crea una contraseña y guárdala tú, no me la mandes → en <em>Region</em> elige <strong>Americas</strong> → <em>Create new project</em>. Si antes te pide una organización, ponle el nombre de tu negocio y elige el plan <strong>Free</strong>.</div>
-          </label>
-          <label class="paso-item tool-item">
-            <input type="checkbox" class="acceso-check" data-acceso="supabase">
-            <div class="paso-number">04</div><div class="paso-line"></div>
-            <div class="paso-text"><strong>Invítame a tu Supabase</strong>, cuando ya exista tu proyecto: tu organización → <em>Team</em> → <em>Invite member</em> → correo <code class="copiable" data-copiar="libiagzarate@gmail.com">libiagzarate@gmail.com</code> → rol <strong>Developer</strong>.</div>
-          </label>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label class="form-label" for="fGithubUser">Tu usuario de GitHub</label>
-            <input class="form-input" type="text" id="fGithubUser" placeholder="ej. gustavo-peraza" autocomplete="off">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="fRepo">Nombre de tu caja en GitHub (repositorio)</label>
-            <input class="form-input" type="text" id="fRepo" value="mi-sistema" autocomplete="off">
-          </div>
-        </div>
-        <p class="form-hint">Toca un texto con borde para copiarlo.</p>
-      </div>
-      <div class="step-actions">
-        <button class="btn-secondary" onclick="goToStep(4)"><span class="btn-arrow">←</span> ANTERIOR</button>
-        <button class="btn-primary" onclick="guardarAcceso()"><span class="btn-bracket">[</span> SIGUIENTE: CONECTAR ZERNIO <span class="btn-bracket">]</span> <span class="btn-arrow">→</span></button>
-      </div>
-    </section>
-
-    <!-- STEP 6: Zernio + WhatsApp -->
-    <section class="step-panel" id="step6">
-      <div class="step-header">
-        <div class="step-phase">[PASO 6 DE 7]</div>
-        <h1 class="step-title">CONECTA TU ZERNIO</h1>
-        <div class="step-subtitle">// Tu ayudante aprende a leer y ordenar tus mensajes</div>
-      </div>
-      <div class="step-content">
-        <div class="video-frame"><div class="video-wrapper" data-video-mp4="videos/03-zernio.mp4"></div></div>
-        <div class="pasos-list">
-          <div class="paso-item">
-            <div class="paso-number">01</div><div class="paso-line"></div>
-            <div class="paso-text">Abre un chat nuevo en tu Claude Code o tu Codex.</div>
-          </div>
-          <div class="paso-item">
-            <div class="paso-number">02</div><div class="paso-line"></div>
-            <div class="paso-text">Entra a <a href="https://zernio.com/agents" target="_blank" rel="noopener" data-track="zernio_agents_click"><strong>zernio.com/agents</strong></a> y sigue <strong>Set up Zernio</strong>: te da lo que tienes que pegar en tu chat.</div>
-          </div>
-          <div class="paso-item">
-            <div class="paso-number">03</div><div class="paso-line"></div>
-            <div class="paso-text">Para probar, pregúntale a tu IA: <em>"¿qué cuentas tengo conectadas en Zernio?"</em></div>
-          </div>
-        </div>
-
-        <div class="info-card">
-          <div class="info-card__header"><span class="info-title">WHATSAPP // CÓDIGO QR</span></div>
-          <div class="info-card__body">
-            <div class="video-frame"><div class="video-wrapper" data-video-mp4="videos/04-whatsapp.mp4"></div></div>
-            <p>Tu WhatsApp Business se conecta escaneando un código QR con tu teléfono, y <strong>sigue funcionando en tu app de siempre</strong>. ¿Prefieres compañía? Lo conectamos juntos en la llamada.</p>
-            <div class="choice-row">
-              <button class="btn-secondary" type="button" onclick="elegirWhatsapp('whatsapp_solo')">YA LO CONECTÉ YO</button>
-              <button class="btn-secondary" type="button" onclick="elegirWhatsapp('whatsapp_en_llamada')">LO CONECTAMOS EN LLAMADA (SALTAR)</button>
-            </div>
-            <p class="form-sent" id="whatsappElegido" hidden></p>
-          </div>
-        </div>
-      </div>
-      <div class="step-actions">
-        <button class="btn-secondary" onclick="goToStep(5)"><span class="btn-arrow">←</span> ANTERIOR</button>
-        <button class="btn-primary" onclick="track('zernio_paso_completado',6);goToStep(7)"><span class="btn-bracket">[</span> SIGUIENTE: TU SISTEMA <span class="btn-bracket">]</span> <span class="btn-arrow">→</span></button>
-      </div>
-    </section>
-
-    <!-- STEP 7: Tu sistema -->
-    <section class="step-panel" id="step7">
-      <div class="step-header">
-        <div class="step-phase">[PASO 7 DE 7]</div>
+        <div class="step-phase">[PASO 3 DE 4]</div>
         <h1 class="step-title">TU SISTEMA</h1>
-        <div class="step-subtitle">// Lo construimos con el método AZXION dentro de tus cuentas</div>
+        <div class="step-subtitle">// Dinos cómo lo quieres. Nosotros lo construimos; hoy no tienes que crear ninguna cuenta.</div>
       </div>
       <div class="step-content">
         <div class="niveles">
@@ -773,28 +536,80 @@
         </div>
 
         <div class="form-cta">
-          <button class="btn-primary btn-large" type="button" onclick="pedirConstruccion()"><span class="btn-bracket">[</span> CONSTRUYAN MI SISTEMA <span class="btn-bracket">]</span></button>
-          <p class="form-sent" id="construccionPedida" hidden>✓ Recibido. Tu sistema queda listo en menos de 20 días; te avisamos por WhatsApp en cada avance.</p>
-        </div>
-
-        <div class="info-card">
-          <div class="info-card__header"><span class="info-title">CUANDO TE AVISEMOS</span></div>
-          <div class="info-card__body">
-            <div class="video-frame"><div class="video-wrapper" data-video-mp4="videos/05-publicar.mp4"></div></div>
-            <ul class="info-list">
-              <li><span class="list-prefix">01</span> En <a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a> elige tu repositorio <code>mi-sistema</code> → <em>Import</em>. Antes de darle <em>Deploy</em>, en <em>Environment Variables</em> escribe de nombre <code class="copiable" data-copiar="PANEL_TOKEN">PANEL_TOKEN</code> y de valor la contraseña que quieras para entrar a tu app. Luego <em>Deploy</em>.</li>
-              <li><span class="list-prefix">02</span> En tu proyecto de Vercel → <em>Integrations</em> → <strong>Supabase</strong> → conecta tu base. Así tu app y tus datos quedan unidos sin copiar llaves.</li>
-              <li><span class="list-prefix">03</span> Abre tu repositorio en tu Claude Code o Codex y copia esto en el chat:</li>
-            </ul>
-            <div class="correo-acceso">
-              <code id="promptIa">Lee CLAUDE.md y explícame mi sistema: qué toca hoy, quién se está enfriando y cómo va mi meta.</code>
-              <button class="btn-secondary" type="button" onclick="copiarTexto('promptIa')">COPIAR</button>
-            </div>
-          </div>
+          <button class="btn-primary btn-large" type="button" onclick="pedirConstruccion()"><span class="btn-bracket">[</span> GUARDAR Y AGENDAR MI LLAMADA <span class="btn-bracket">]</span></button>
+          <p class="form-sent" id="construccionPedida" hidden>✓ Recibido.</p>
         </div>
       </div>
       <div class="step-actions">
-        <button class="btn-secondary" onclick="goToStep(6)"><span class="btn-arrow">←</span> ANTERIOR</button>
+        <button class="btn-secondary" onclick="goToStep(2)"><span class="btn-arrow">←</span> ANTERIOR</button>
+        <div></div>
+      </div>
+    </section>
+
+    <section class="step-panel" id="step4">
+      <div class="step-header">
+        <div class="step-phase">[PASO 4 DE 4]</div>
+        <h1 class="step-title">AGENDA TU LLAMADA</h1>
+        <div class="step-subtitle">// Recibimos tus respuestas. Esto es lo que sigue</div>
+      </div>
+      <div class="step-content">
+
+        <div class="form-sent" id="sentConfirm" hidden>
+          <span class="sent-check">✓</span> FORM ENVIADO CORRECTAMENTE — ya tenemos tus respuestas
+        </div>
+
+        <div class="video-frame">
+          <div class="video-wrapper" data-video="proximos-pasos"></div>
+        </div>
+
+        <div class="pasos-list">
+          <div class="paso-item">
+            <div class="paso-number">01</div>
+            <div class="paso-line"></div>
+            <div class="paso-text">Te va a llegar un <strong>email con tus accesos</strong>: el <strong>portal</strong> y tu <strong>Drive específico</strong> donde vamos a estar trabajando. Ese Drive es tuyo, y también lo vas a poder ver dentro del portal.</div>
+          </div>
+          <div class="paso-item">
+            <div class="paso-number">02</div>
+            <div class="paso-line"></div>
+            <div class="paso-text"><strong>Agenda tu llamada de onboarding</strong> para hablar a detalle de lo que será el proceso. <span class="deadline-tag">IMPORTANTE: agéndala en máximo 48 horas</span></div>
+          </div>
+          <div class="paso-item">
+            <div class="paso-number">03</div>
+            <div class="paso-line"></div>
+            <div class="paso-text">Después de la llamada vas a tener el plan claro y empezamos a <strong>construir tu sistema</strong>. Lo pruebas antes de usarlo con clientes.</div>
+          </div>
+          <div class="paso-item">
+            <div class="paso-number">04</div>
+            <div class="paso-line"></div>
+            <div class="paso-text"><strong>Tus cuentas van al final.</strong> Cuando tu sistema esté aprobado, las creamos juntos en una llamada y todo queda a tu nombre. Nunca te vamos a pedir contraseñas.</div>
+          </div>
+        </div>
+
+        <div class="info-card llamada-info">
+          <div class="info-card__header">
+            <span class="info-title">¿QUÉ ES LA LLAMADA DE ONBOARDING?</span>
+          </div>
+          <div class="info-card__body">
+            <p>Es la primera llamada del proceso. Ahí vamos a revisar tus respuestas del form, alinear tu objetivo a 90 días y explicarte cómo va a funcionar todo el proceso de trabajo: llamadas, reportes y comunicación. Sales de esa llamada con el camino completamente claro.</p>
+          </div>
+        </div>
+
+        <div class="form-cta">
+          <p class="form-cta-text">Agenda tu llamada de onboarding ahora (máximo 48 horas):</p>
+          <a href="https://cal.com/libia-zarate-cs7cpd/onboarding" data-track="agendar_click" target="_blank" rel="noopener noreferrer" class="btn-primary btn-large">
+            <span class="btn-bracket">[</span>
+            AGENDAR LLAMADA ONBOARDING
+            <span class="btn-bracket">]</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+      </div>
+      <div class="step-actions">
+        <button class="btn-secondary" onclick="goToStep(3)">
+          <span class="btn-arrow">←</span>
+          ANTERIOR
+        </button>
         <div></div>
       </div>
     </section>
@@ -810,6 +625,6 @@
     <div class="footer-encrypted">© 2026 AZXION SYS CORE. ALL.RIGHTS.RESERVED.</div>
   </footer>
 
-  <script src="app.js?v=20261126"></script>
+  <script src="app.js?v=20261229"></script>
 </body>
 </html>
